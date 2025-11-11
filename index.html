@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conteúdo Exclusivo Premium</title>
+
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.com/en_US/fbevents.js');
+        
+        // ** Substitua 'YOUR_PIXEL_ID' pelo seu ID real do Facebook Pixel **
+        fbq('init', '2218851171878721'); 
+        
+        // Evento de PageView (Visualização de Página) - ÚNICO EVENTO ATIVO
+        fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+        src="https://www.facebook.com/tr?id=2218851171878721&ev=PageView&noscript=1"
+    /></noscript>
+    <style>
+        /* Variáveis de Cores */
+        :root {
+            --primary-color: #ff4500;
+            --secondary-color: #8b0000;
+            --bg-dark: #f08c00; 
+            --text-light: #222;
+            --card-bg: #fff;
+            --like-color: #ff004c;
+            --header-text-color: #f0f0f0;
+            --orange-dot-color: #ff8c00;
+            --mimo-color: #8a2be2; 
+        }
+
+        /* Estilos Básicos */
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        .header {
+            background: #000000;
+            padding: 40px 10px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            margin: 0;
+            color: var(--header-text-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: none;
+            display: inline-block;
+            position: relative;
+            padding-right: 15px; 
+        }
+
+        /* Detalhe do Ponto Laranja */
+        .header h1::after {
+            content: ' ';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--orange-dot-color);
+            border-radius: 50%;
+            position: absolute;
+            right: 0;
+            bottom: 5px;
+        }
+
+        /* Botões de Acesso (Menu de Abas - 3 Botões) */
+        .access-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px; 
+            padding: 10px;
+            margin-bottom: 30px;
+        }
+
+        .access-button {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 20px; 
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            flex-grow: 1;
+            max-width: 30%; 
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+            font-size: 0.9em; 
+            color: white;
+            background-color: #333; 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+        
+        .button-photos { background-color: var(--primary-color); }
+        .button-videos { background-color: #007bff; }
+        .button-bonus { background-color: var(--secondary-color); }
+
+        .access-button.active {
+            opacity: 1;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            border: 2px solid white;
+        }
+
+        /* Container Principal */
+        .content-container {
+            padding: 10px 10px 50px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Conteúdo individual */
+        .content-section {
+            display: none;
+            background-color: var(--card-bg);
+            padding: 20px 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            color: #333;
+        }
+        
+        /* Estilo para Fotos/Vídeos/Bônus (Card) */
+        .media-item {
+            width: 100%;
+            margin-bottom: 20px;
+            background-color: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            position: relative; 
+        }
+        
+        /* Contêiner da mídia */
+        .media-container {
+            overflow: hidden;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        /* Previne o download e copia da mídia (Apenas no CSS, o JS é mais eficaz) */
+        .media-item img,
+        .media-item video {
+            display: block;
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+            user-select: none; /* Previne seleção de texto */
+            -webkit-user-select: none; 
+            -moz-user-select: none;
+        }
+        
+        /* Corrigido: Não precisa de pointer-events: none aqui no CSS */
+        .media-item video {
+            pointer-events: auto; /* Permite cliques nos controles */
+        }
+        
+        .media-item:hover img,
+        .media-item:hover video {
+            transform: scale(1.02);
+            filter: brightness(1); 
+        }
+
+        /* Contêiner de Métricas (Views e Likes) */
+        .media-metrics {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start; 
+            align-items: center;
+            padding: 10px 15px;
+            background: #333; 
+            color: white;
+            border-top: 1px solid #111;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .view-count {
+            display: flex;
+            align-items: center;
+            font-size: 0.9em;
+            color: #ccc; 
+        }
+        
+        .view-count span {
+            font-weight: bold;
+            color: var(--orange-dot-color);
+            margin-left: 5px;
+        }
+
+        /* Estilo do Botão Curtir */
+        .like-button {
+            background: none;
+            border: none;
+            color: #ccc; 
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            margin-left: 15px; 
+            padding: 0;
+            white-space: nowrap;
+        }
+
+        .like-button .heart {
+            font-size: 1.5em;
+            margin-right: 5px; 
+            color: #aaa; 
+            transition: color 0.2s, transform 0.1s;
+        }
+
+        .like-button.liked .heart {
+            color: var(--like-color);
+            transform: scale(1.1);
+        }
+
+        /* Botões Flutuantes (MIMO e Voltar ao Topo) */
+        #mimoFloatBtn {
+            position: fixed;
+            bottom: 85px; 
+            right: 20px;
+            z-index: 100;
+            border: none;
+            outline: none;
+            background-color: var(--mimo-color);
+            color: white;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        #backToTopBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px; 
+            right: 20px;
+            z-index: 100;
+            border: none;
+            outline: none;
+            background-color: #000;
+            color: white;
+            cursor: pointer;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #backToTopBtn .icon { margin-right: 5px; }
+
+        /* Estilos do Modal (Pop-up) */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); justify-content: center; align-items: center; }
+        .modal-content { background-color: white; margin: 15% auto; padding: 30px; border-radius: 15px; width: 80%; max-width: 400px; text-align: center; position: relative; color: #333; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .close-btn { color: #aaa; float: right; font-size: 28px; font-weight: bold; position: absolute; top: 10px; right: 15px; }
+        .pix-info { background-color: #f1f1f1; padding: 15px; border-radius: 8px; margin-bottom: 20px; font-size: 1.1em; word-break: break-all; }
+        .pix-info span { font-weight: bold; display: block; margin-top: 5px; color: #008cba; }
+        .copy-button, .payment-link-button { width: 100%; padding: 12px; margin-top: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: background-color 0.3s; }
+        .copy-button { background-color: #28a745; color: white; }
+        .payment-link-button { background-color: #007bff; color: white; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <div id="mimoModal" class="modal" onclick="closeMimoModal(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeMimoModal()">&times;</span>
+            <h2>Envie um Presente Exclusivo 🎁</h2>
+            <p>Escolha a forma que você prefere para enviar seu mimo e apoiar o conteúdo:</p>
+            
+            <h3>Opção 1: PIX (Chave Celular)</h3>
+            <div class="pix-info">
+                CHAVE: <span>CELULAR (42)99285312</span>
+            </div>
+            <button class="copy-button" onclick="copyPixKey()">Copiar Chave PIX</button>
+            
+            <h3 style="margin-top: 30px;">Opção 2: Link de Pagamento</h3>
+            <button class="payment-link-button" onclick="window.open('https://link.mercadopago.com.br/meusprodutosl', '_blank')">
+                Gerar Link de Pagamento (Mercado Pago)
+            </button>
+        </div>
+    </div>
+    
+    <button id="mimoFloatBtn" onclick="openMimoModal()">ENVIAR MIMO 💜</button>
+
+    <header class="header">
+        <h1>BEM-VINDO À ÁREA VIP 🤫🔥</h1>
+    </header>
+
+    <div class="access-buttons">
+        <a href="#photos-content" id="btn-photos" class="access-button button-photos" onclick="showContent('photos-content', this)">Fotos 📸</a>
+        <a href="#videos-content" id="btn-videos" class="access-button button-videos" onclick="showContent('videos-content', this)">Vídeos 🔥</a>
+        <a href="#bonus-content" id="btn-bonus" class="access-button button-bonus" onclick="showContent('bonus-content', this)">BÔNUS 😈</a>
+    </div>
+
+    <div class="content-container">
+        
+        <div id="photos-content" class="content-section">
+            <h2>Galeria Principal (114 Fotos)</h2>
+            <div id="photo-gallery"></div>
+        </div>
+
+        <div id="videos-content" class="content-section">
+            <h2>Vídeos (1 a 25)</h2>
+            <div id="video-gallery"></div>
+        </div>
+
+        <div id="bonus-content" class="content-section">
+            <h2>Conteúdo Bônus (Imagens)</h2>
+            <div id="bonus-gallery"></div>
+        </div>
+    </div>
+
+    <button onclick="topFunction()" id="backToTopBtn">
+        <span class="icon">🔺</span>
+        Voltar ao Topo
+    </button>
+
+    <script>
+        // --- BASE URLs DA S3 REMAPEADAS ---
+        const BASE_URLS = {
+            foto: 'https://s3-cf.zapsafe.work/laripv/foto',
+            video: 'https://s3-cf.zapsafe.work/laripv/video',
+            bonus: 'https://s3-cf.zapsafe.work/laripv/bonus'
+        };
+
+        const PIX_KEY = '(42)99285312';
+
+        // --- LÓGICA DO MODAL MIMOS ---
+        function openMimoModal() {
+            document.getElementById('mimoModal').style.display = 'flex';
+        }
+
+        function closeMimoModal(event) {
+            if (event && event.target.id === 'mimoModal') {
+                document.getElementById('mimoModal').style.display = 'none';
+                return;
+            }
+            if (!event) {
+                document.getElementById('mimoModal').style.display = 'none';
+            }
+        }
+        
+        function copyPixKey() {
+            const tempInput = document.createElement('input');
+            tempInput.value = PIX_KEY;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const button = document.querySelector('.copy-button');
+            const originalText = button.textContent;
+            button.textContent = 'Copiado! ✅';
+            setTimeout(() => {
+                button.textContent = originalText;
+            }, 2000);
+        }
+
+        // --- LÓGICA DE GERAÇÃO DE MÍDIA, ABAS E LIKES ---
+
+        function generateRandomMetrics(index) {
+            const views = Math.floor(Math.random() * (15000 - 5000 + 1)) + 5000;
+            const initialLikes = Math.floor(Math.random() * (views / 20)) + 100;
+            const key = `likes_item_${index}`;
+            const currentLikes = parseInt(localStorage.getItem(key)) || initialLikes;
+            const liked = localStorage.getItem(`is_liked_${index}`) === 'true';
+            return { views, currentLikes, liked, key };
+        }
+
+        function toggleLike(index, itemKey, button) {
+            const likeSpan = button.querySelector('.like-count');
+            let currentLikes = parseInt(localStorage.getItem(itemKey)) || parseInt(likeSpan.textContent.replace(/\./g, '').replace(/,/g, ''));
+
+            let isLiked = localStorage.getItem(`is_liked_${index}`) === 'true';
+
+            if (isLiked) {
+                currentLikes--;
+                isLiked = false;
+                button.classList.remove('liked'); 
+            } else {
+                currentLikes++;
+                isLiked = true;
+                button.classList.add('liked');    
+            }
+            
+            likeSpan.textContent = currentLikes.toLocaleString('pt-BR');
+            localStorage.setItem(itemKey, currentLikes);
+            localStorage.setItem(`is_liked_${index}`, isLiked);
+        }
+
+        function createMetricsBlock(index, views, likes, liked, itemKey) {
+            const metricsDiv = document.createElement('div');
+            metricsDiv.className = 'media-metrics';
+
+            const viewCount = document.createElement('div');
+            viewCount.className = 'view-count';
+            viewCount.innerHTML = `<span style="margin-right: 3px;">👁️</span>Views: <span>${views.toLocaleString('pt-BR')}</span>`;
+
+            const likeButton = document.createElement('button');
+            likeButton.className = `like-button ${liked ? 'liked' : ''}`; 
+            likeButton.innerHTML = `<span class="heart">❤️</span><span class="like-count">${likes.toLocaleString('pt-BR')}</span>`; 
+            likeButton.onclick = () => toggleLike(index, itemKey, likeButton);
+
+            const leftGroup = document.createElement('div');
+            leftGroup.style.display = 'flex';
+            leftGroup.style.alignItems = 'center';
+
+            leftGroup.appendChild(viewCount);
+            leftGroup.appendChild(likeButton);
+
+            metricsDiv.appendChild(leftGroup);
+            return metricsDiv;
+        }
+
+        function showContent(contentId, clickedButton) {
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.querySelectorAll('.access-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(contentId).style.display = 'block';
+            clickedButton.classList.add('active');
+            
+            document.getElementById(contentId).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        
+        function toggleFullScreen(element) {
+            if (document.fullscreenElement) {
+                document.exitFullscreen();
+            } else {
+                if (element.requestFullscreen) {
+                    element.requestFullscreen();
+                } else if (element.mozRequestFullScreen) {
+                    element.mozRequestFullScreen();
+                } else if (element.webkitRequestFullscreen) {
+                    element.webkitRequestFullscreen();
+                } else if (element.msRequestFullscreen) {
+                    element.msRequestFullscreen();
+                }
+            }
+        }
+
+
+        function generateMediaItems(galleryElement, count, folder, tag, extension) {
+            const baseUrl = BASE_URLS[folder];
+
+            for (let i = 1; i <= count; i++) {
+                const metrics = generateRandomMetrics(`${folder}-${i}`);
+                const itemContainer = document.createElement('div');
+                itemContainer.className = 'media-item';
+
+                let mediaElement;
+                if (tag === 'img') {
+                    mediaElement = document.createElement('img');
+                    mediaElement.src = `${baseUrl}/${i}.${extension}`;
+                    mediaElement.alt = `${tag} ${i}`;
+                    mediaElement.loading = 'lazy'; 
+                    mediaElement.decoding = 'async'; 
+                    // NOVO: Adiciona clique duplo para tela cheia na imagem
+                    mediaElement.ondblclick = () => toggleFullScreen(mediaElement);
+                    // NOVO: Bloqueia clique direito na imagem
+                    mediaElement.oncontextmenu = () => false; 
+                } else if (tag === 'video') {
+                    mediaElement = document.createElement('video');
+                    mediaElement.controls = true;
+                    mediaElement.preload = 'metadata'; 
+                    mediaElement.innerHTML = `<source src="${baseUrl}/${i}.${extension}" type="video/mp4">Seu navegador não suporta a tag de vídeo.`;
+                    mediaElement.ondblclick = () => toggleFullScreen(mediaElement);
+                    // NOVO: Bloqueia clique direito no vídeo
+                    mediaElement.oncontextmenu = () => false;
+                }
+                
+                const mediaContainer = document.createElement('div');
+                mediaContainer.className = 'media-container';
+                mediaContainer.appendChild(mediaElement);
+
+                itemContainer.appendChild(mediaContainer);
+                itemContainer.appendChild(createMetricsBlock(`${folder}-${i}`, metrics.views, metrics.currentLikes, metrics.liked, metrics.key));
+                galleryElement.appendChild(itemContainer);
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const photoGallery = document.getElementById('photo-gallery');
+            const videoGallery = document.getElementById('video-gallery');
+            const bonusGallery = document.getElementById('bonus-gallery');
+
+            generateMediaItems(photoGallery, 114, 'foto', 'img', 'png');
+            generateMediaItems(videoGallery, 25, 'video', 'video', 'mp4');
+            generateMediaItems(bonusGallery, 10, 'bonus', 'img', 'png');
+            
+            const initialButton = document.getElementById('btn-photos');
+            showContent('photos-content', initialButton);
+        });
+
+        // Lógica do Botão Voltar ao Topo
+        let backToTopBtn = document.getElementById("backToTopBtn");
+
+        window.onscroll = function() {scrollFunction()};
+
+        function scrollFunction() {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                backToTopBtn.style.display = "flex";
+            } else {
+                backToTopBtn.style.display = "none";
+            }
+        }
+
+        function topFunction() {
+            window.scrollTo({top: 0, behavior: 'smooth'}); 
+        }
+
+        // Fechar o modal ao clicar fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('mimoModal');
+            if (event.target == modal) {
+                closeMimoModal(event);
+            }
+        }
+    </script>
+
+</body>
+</html
